@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>vault_256</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@400;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#08060f;--pn:#110c20;--tx:#d9f4ff;--mu:#7f86a8;--cy:#2de2ff;--mg:#ff2d95;--ok:#12e6a0;--md:#ffb52e;--no:#2a2447;
+--hd:"Chakra Petch",ui-sans-serif,system-ui,sans-serif;--mo:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);background:var(--bg)}
+html,body{margin:0;min-height:100%}
+body{background:radial-gradient(700px 360px at 50% -60px,#2de2ff1f,transparent 70%),radial-gradient(500px 300px at 110% 100%,#ff2d951a,transparent 70%),var(--bg);color:var(--tx);font:14px/1.45 var(--mo);-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:20;background:repeating-linear-gradient(0deg,#0000 0 2px,#0000001f 2px 3px)}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+#app{max-width:480px;margin:auto}
+#app.map #gm,#app.game #mp{display:none}
+.hero{padding:34px 20px 10px}
+h1{margin:0;font:700 44px/1 var(--hd);letter-spacing:-.01em;color:var(--cy);text-shadow:2px 0 #ff2d9599,-2px 0 #2de2ff55;animation:gl 7s infinite}
+h1 em{font-style:normal;color:var(--mg)}
+@keyframes gl{0%,91%,100%{transform:none}92%{transform:translate(-3px,1px);text-shadow:5px 0 #ff2d95,-5px 0 #2de2ff}94%{transform:translate(2px,-1px)}96%{transform:none}}
+.pr{margin:14px 0 18px;color:var(--mu)}.pr::before{content:"> ";color:var(--ok)}.pr::after,.cur-::after{content:"_";animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.big{width:100%;padding:14px;background:var(--mg);color:#fff;font:700 17px var(--hd);clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px));box-shadow:0 0 18px #ff2d9566}
+.hero small{display:block;margin-top:12px;color:var(--mu)}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:4px 0;padding:14px 12px 40px}
+.lv{padding:10px 0 8px;display:grid;justify-items:center;gap:2px;font:700 17px/1 var(--hd);color:var(--cy);letter-spacing:.04em}
+.lv i{font:normal 10px/10px var(--mo);color:var(--md);height:10px;letter-spacing:1px}
+.lv.cur{color:var(--mg);text-shadow:0 0 10px var(--mg);animation:pu 2.4s ease-in-out infinite}.lv.cur i{color:var(--mg)}
+@keyframes pu{50%{opacity:.55}}
+.lv:active,.key:active{transform:scale(.93)}
+#gm{display:flex;flex-direction:column;gap:10px;padding:10px 14px 0;min-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
+.gh{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.gh button{justify-self:start;padding:8px 0;color:var(--mu)}.gh b{font:700 20px var(--hd);color:var(--cy)}.gh span{justify-self:end;color:var(--mg);font-weight:700}
+.clue{border-left:2px solid var(--mg);background:linear-gradient(90deg,#ff2d9518,transparent);padding:8px 12px;display:grid;gap:2px;text-align:left}
+.clue b{color:var(--mg);font-weight:700}.clue span::before{content:"› ";color:var(--mg)}
+#inf{display:grid;gap:4px;font-size:12px;color:var(--mu)}#inf div{display:flex;justify-content:space-between;align-items:center}
+.sg i{display:inline-block;width:8px;height:12px;margin-left:3px;background:var(--cy);transition:opacity .3s}.sg i.o{opacity:.15}
+.lg b{display:inline-block;width:9px;height:9px;margin:0 5px 0 0;vertical-align:-1px}
+#bd{flex:1;display:grid;gap:6px;align-content:start;padding:2px 0 8px;--h:clamp(34px,calc((100dvh - 480px)/var(--rows) - 6px),48px)}
+.row{display:grid;grid-template-columns:repeat(var(--n),minmax(0,54px));gap:6px;justify-content:center;scroll-margin-bottom:200px}
+.cell{height:var(--h);display:grid;place-items:center;font:700 calc(var(--h)*.5) var(--hd);border:2px solid color-mix(in srgb,var(--cy) 15%,transparent);background:#ffffff05;color:var(--cy)}
+.act .cell{border-color:var(--cy);box-shadow:0 0 12px #2de2ff33,inset 0 0 8px #2de2ff1a}
+.act .cell.nx::after{content:"";width:2px;height:55%;background:var(--cy);animation:bl 1s steps(1) infinite}
+.c0{background:var(--no);border-color:var(--no);color:var(--mu)}
+.c1{background:var(--md);border-color:var(--md);color:#05060c}.c2{background:var(--ok);border-color:var(--ok);color:#05060c}
+.f{animation:flip .45s both var(--d)}.sh{animation:sh .3s}
+@keyframes flip{from{transform:rotateX(90deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+#kp{position:sticky;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:20px 0 calc(10px + env(safe-area-inset-bottom,0px));background:linear-gradient(#0000,var(--bg) 18px)}
+.key{height:48px;background:var(--pn);border:1px solid #2de2ff40;color:var(--cy);font:700 20px var(--hd);transition:transform .08s}
+.key.k0{opacity:.25}.key.k1{background:var(--md);border-color:var(--md);color:#05060c}.key.k2{background:var(--ok);border-color:var(--ok);color:#05060c}
+.key.b{grid-column:span 2;color:var(--mu)}.key.o{grid-column:span 3;background:var(--mg);border-color:var(--mg);color:#fff;font-size:17px}
+#md{position:fixed;inset:0;display:grid;place-items:center;background:#05030ae6;padding:20px;z-index:9}#md[hidden]{display:none}
+.card{background:var(--pn);border:1px solid #2de2ff55;box-shadow:0 0 30px #2de2ff22;padding:20px;width:100%;max-width:380px;max-height:92dvh;overflow:auto;display:grid;gap:14px;text-align:left;animation:pop .35s ease-out}
+@keyframes pop{from{transform:scale(.95);opacity:0}}
+.card h2{margin:0;font:700 28px var(--hd);color:var(--ok);text-shadow:0 0 14px #12e6a088}.card h2.x{color:var(--mg);text-shadow:0 0 14px #ff2d9588}
+.card p{margin:0;color:var(--mu)}.stars{font-size:30px;color:var(--md);letter-spacing:6px}
+.two{display:grid;grid-template-columns:1fr 2fr;gap:8px}.two button{padding:13px;border:1px solid #2de2ff40;color:var(--cy);font:700 15px var(--hd)}.two .big{border:0;color:#fff;font-size:15px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body>
+<main id="app" class="map">
+<section id="mp"></section>
+<section id="gm">
+<div class="gh"><button data-a="map">‹ map</button><b id="ttl"></b><span id="sk"></span></div>
+<div id="cl" class="clue"></div><div id="inf"></div><div id="bd"></div><div id="kp"></div>
+</section></main>
+<div id="md" hidden></div>
+<script>
+const N=256,$=s=>document.querySelector(s),app=$('#app'),md=$('#md'),pad=l=>String(l).padStart(3,'0');
+const ORD=['1st','2nd','3rd','4th','5th','6th','7th'],PR=[2,3,5,7],PI=['pos','rid','par','rng','mul','pri'];
+const RID=['corners on a circle','moons orbiting Earth','wheels on a bicycle','sides of a triangle','seasons in a year','fingers on one hand','legs on an insect','days in a week','legs on a spider','lives of a cat'];
+function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function cfg(L){const n=L<=30?3:L<=90?4:L<=170?5:L<=224?6:7,rep=L>=60;return{n,rep,pool:L<=8?6:L<=20?8:10,tries:n+(rep?5:4)}}
+function code(L){const{n,pool,rep}=cfg(L),r=rng(L*7919+13);let a=[];
+ if(rep){for(let i=0;i<n;i++)a.push(r()*pool|0)}
+ else{a=[...Array(pool).keys()];for(let i=a.length-1;i>0;i--){const j=r()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}a=a.slice(0,n)}
+ return a}
+function clue(L){const c=code(L),{n,pool}=cfg(L),r=rng(L*104729+7),R=k=>r()*k|0,out=[],used=new Set();
+ const T=['pos'];if(L>=5)T.push('rid','rid');if(L>=12)T.push('has','par');if(L>=20)T.push('cmp','sum');if(L>=30)T.push('no','evn');if(L>=40)T.push('dif','rng');if(L>=70)T.push('mul','pri');
+ const want=L<60?1:L<120?2:L<190?3:4;
+ for(let g=0;out.length<want&&g<120;g++){
+  const t=T[R(T.length)],i=R(n),pi=PI.includes(t);let s='';
+  if(pi&&used.has(i))continue;
+  if(t=='pos')s=`The ${ORD[i]} digit is ${c[i]}.`;
+  if(t=='rid')s=`The ${ORD[i]} digit equals the number of ${RID[c[i]]}.`;
+  if(t=='has')s=`The code contains a ${c[i]} somewhere.`;
+  if(t=='par')s=`The ${ORD[i]} digit is ${c[i]%2?'odd':'even'}.`;
+  if(t=='cmp'){const j=R(n);if(j!=i&&c[i]!=c[j])s=`The ${ORD[i]} digit is ${c[i]>c[j]?'bigger':'smaller'} than the ${ORD[j]}.`}
+  if(t=='sum')s=`All the digits add up to ${c.reduce((a,b)=>a+b)}.`;
+  if(t=='no'){const ab=[...Array(pool).keys()].filter(d=>!c.includes(d));if(ab.length)s=`There is no ${ab[R(ab.length)]} in the code.`}
+  if(t=='evn'){const e=c.filter(d=>d%2==0).length;s=`Exactly ${e} of the digits ${e==1?'is':'are'} even.`}
+  if(t=='dif'){const j=R(n);if(j!=i){const d=Math.abs(c[i]-c[j]);s=`The ${ORD[Math.min(i,j)]} and ${ORD[Math.max(i,j)]} digits ${d?'differ by '+d:'are equal'}.`}}
+  if(t=='rng'){const lo=Math.max(0,c[i]-R(3)),hi=Math.min(pool-1,c[i]+R(3));if(lo<hi)s=`The ${ORD[i]} digit is between ${lo} and ${hi}.`}
+  if(t=='mul'){const m=[2,3,4,5].filter(k=>c[i]&&c[i]%k==0);if(m.length)s=`The ${ORD[i]} digit is a multiple of ${m[R(m.length)]}.`}
+  if(t=='pri')s=`The ${ORD[i]} digit is ${PR.includes(c[i])?'':'not '}prime.`;
+  if(s&&!out.includes(s)){out.push(s);if(pi)used.add(i)}
+ }
+ return out.length?out:[`The 1st digit is ${c[0]}.`]}
+function score(g,c){const n=c.length,r=Array(n).fill(0),m={};
+ for(let i=0;i<n;i++){if(g[i]==c[i])r[i]=2;else m[c[i]]=(m[c[i]]||0)+1}
+ for(let i=0;i<n;i++)if(!r[i]&&m[g[i]]>0){r[i]=1;m[g[i]]--}
+ return r}
+function load(){try{return JSON.parse(localStorage.getItem('v256'))||{}}catch(e){return{}}}
+function save(){try{localStorage.setItem('v256',JSON.stringify(S))}catch(e){}}
+const S=load();S.b=S.b||{};S.k=S.k||0;
+const unlocked=()=>{let u=1;while(u<N&&S.b[u])u++;return u};
+const total=()=>Object.values(S.b).reduce((a,b)=>a+b,0);
+let L=1,F,C,cur=[],gs=[],ks={},done=false,ac;
+function beep(f,d=.09,t=0){try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+t;o.type='square';o.frequency.value=f;g.gain.setValueAtTime(.04,n);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g);g.connect(ac.destination);o.start(n);o.stop(n+d)}catch(e){}}
+const vib=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+const cl=L=>clue(L).map(t=>`<span>${t}</span>`).join('');
+function decrypt(el){const t=el.textContent,G='01#$%&@*+<>/';let k=0;
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ const id=setInterval(()=>{k+=1.3;el.textContent=[...t].map((ch,i)=>ch==' '||i<k?ch:G[Math.random()*G.length|0]).join('');if(k>=t.length){el.textContent=t;clearInterval(id)}},28)}
+function showMap(){const u=unlocked(),d=Object.keys(S.b).length;
+ const ls=Object.keys(S.b).map(Number).sort((a,b)=>a-b);if(!S.b[u])ls.push(u);
+ $('#mp').innerHTML=`<div class="hero"><h1>vault<em>_</em>256</h1><p class="pr">crack the code. every vault hides the clue to the next one</p><p><strong>How it plays:</strong> you type a code on a keypad. Each digit turns green (right digit, right spot), amber (right digit, wrong spot) or slate (not in the code)</p><button class="big" data-a="go">${d?'Continue with vault '+pad(u):'Start'}</button><small>cracked ${d} | ${total()} stars</small></div><div class="grid">`+
+ ls.map(l=>`<button class="lv${!S.b[l]?' cur':''}" data-l="${l}">${pad(l)}<i>${S.b[l]?'★'.repeat(S.b[l]):'next'}</i></button>`).join('')+'</div>';
+ app.className='map';scrollTo(0,0)}
+function start(l){L=l;F=cfg(l);C=code(l);cur=[];gs=[];ks={};done=false;md.hidden=true;
+ $('#ttl').textContent='vault_'+pad(L);$('#sk').textContent=S.k>1?'x'+S.k:'';
+ $('#cl').innerHTML=L==1?`<b>first vault, no clue needed</b><span>Crack it to earn the clue for vault 002.</span>`:`<b>clue from vault_${pad(L-1)}</b>${cl(L)}`;
+ $('#inf').innerHTML=`<div><span>${F.n} digits from 0–${F.pool-1}, ${F.rep?'repeats allowed':'no repeats'}</span><span class="sg" id="tl"></span></div>`+(L<=3?`<div class="lg"><span><b style="background:var(--ok)"></b>right spot</span><span><b style="background:var(--md)"></b>wrong spot</span><span><b style="background:var(--no)"></b>not in code</span></div>`:'');
+ $('#kp').innerHTML=[...Array(F.pool).keys()].map(d=>`<button class="key d" data-k="${d}">${d}</button>`).join('')+`<button class="key b" data-k="b">⌫</button><button class="key o" data-k="o">Crack it</button>`;
+ app.className='game';scrollTo(0,0);draw()}
+function draw(an){const rows=F.tries,bd=$('#bd');bd.style.setProperty('--rows',rows);let h='';
+ for(let r=0;r<rows;r++){const act=!done&&r==gs.length;let c='';
+  for(let i=0;i<F.n;i++){
+   if(r<gs.length)c+=`<div class="cell c${gs[r].s[i]}${an&&r==gs.length-1?' f':''}" style="--d:${i*90}ms">${gs[r].g[i]}</div>`;
+   else c+=`<div class="cell${act&&i==cur.length?' nx':''}">${act&&cur[i]!=null?cur[i]:''}</div>`}
+  h+=`<div class="row${act?' act':''}" style="--n:${F.n}">${c}</div>`}
+ bd.innerHTML=h;bd.children[Math.min(gs.length,rows-1)].scrollIntoView({block:'nearest'});
+ document.querySelectorAll('#kp .d').forEach(k=>{const v=ks[k.dataset.k];k.className='key d'+(v>=0?' k'+v:'')});
+ $('#tl').innerHTML=Array.from({length:rows},(_,i)=>`<i${i<gs.length?' class="o"':''}></i>`).join('')}
+function press(k){if(done)return;
+ if(k=='b')cur.pop();else if(k=='o')return submit();else if(cur.length<F.n){cur.push(+k);beep(300+cur.length*60,.05)}
+ draw()}
+function submit(){
+ if(cur.length<F.n){const r=$('#bd').children[gs.length];r.classList.add('sh');setTimeout(()=>r.classList.remove('sh'),300);beep(120,.15);vib(40);return}
+ const s=score(cur,C);gs.push({g:[...cur],s});
+ cur.forEach(d=>{ks[d]=Math.max(ks[d]??-1,...cur.map((x,j)=>x==d?s[j]:-1))});
+ cur=[];draw(true);s.forEach((v,i)=>beep(v==2?660:v==1?480:220,.08,i*.09));
+ if(s.every(v=>v==2))win();else if(gs.length>=F.tries)fail()}
+function modal(h){md.innerHTML=`<div class="card">${h}</div>`;md.hidden=false}
+function win(){done=true;const n=gs.length,st=n<=F.n+1?3:n<=F.n+3?2:1;
+ if(st>(S.b[L]||0))S.b[L]=st;S.k=st==3?S.k+1:0;save();
+ [523,659,784,1047].forEach((f,i)=>beep(f,.18,.5+i*.12));vib([60,40,120]);
+ setTimeout(()=>{modal(`<h2>access granted</h2><div class="stars">${'★'.repeat(st)+'☆'.repeat(3-st)}</div><p>vault_${pad(L)} breached in ${n} ${n==1?'try':'tries'}${st<3?'. Use '+(F.n+1)+' or fewer for 3 stars.':'. Flawless.'}</p>`+
+  (L<N?`<div class="clue"><b>clue for vault_${pad(L+1)}</b>${cl(L+1)}</div><div class="two"><button data-a="map">Map</button><button class="big" data-a="next">Open vault ${pad(L+1)}</button></div>`
+  :`<p>That was the last vault. All ${N} breached, ${total()} stars collected.</p><div class="two"><button data-a="retry">Replay</button><button class="big" data-a="map">Level map</button></div>`));
+  md.querySelectorAll('.clue span').forEach(decrypt)},1100)}
+function fail(){done=true;S.k=0;save();vib(200);beep(110,.4);draw();
+ setTimeout(()=>modal(`<h2 class="x">access denied</h2><p>No tries left. The code stays the same, so use what you learned and recheck the clue.</p><div class="two"><button data-a="map">Map</button><button class="big" data-a="retry">Try again</button></div>`),900)}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a],[data-k],[data-l]');if(!t)return;
+ if(t.dataset.k!=null)return press(t.dataset.k);
+ if(t.dataset.l)return start(+t.dataset.l);
+ const a=t.dataset.a;
+ if(a=='map'){md.hidden=true;showMap()}
+ if(a=='go')start(unlocked());
+ if(a=='next')start(L+1);
+ if(a=='retry')start(L)});
+document.addEventListener('keydown',e=>{if(app.className!='game'||!md.hidden)return;
+ if(/^\d$/.test(e.key)&&+e.key<F.pool)press(e.key);else if(e.key=='Backspace')press('b');else if(e.key=='Enter')press('o')});
+showMap();
+</script></body></html>

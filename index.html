@@ -114,7 +114,7 @@ function decrypt(el){const t=el.textContent,G='01#$%&@*+<>/';let k=0;
  const id=setInterval(()=>{k+=1.3;el.textContent=[...t].map((ch,i)=>ch==' '||i<k?ch:G[Math.random()*G.length|0]).join('');if(k>=t.length){el.textContent=t;clearInterval(id)}},28)}
 function showMap(){const u=unlocked(),d=Object.keys(S.b).length;
  const ls=Object.keys(S.b).map(Number).sort((a,b)=>a-b);if(!S.b[u])ls.push(u);
- $('#mp').innerHTML=`<div class="hero"><h1>vault<em>_</em>256</h1><p class="pr">crack the code. every vault hides the clue to the next one</p><p><strong>How it plays:</strong> you type a code on a keypad. Each digit turns green (right digit, right spot), amber (right digit, wrong spot) or slate (not in the code)</p><button class="big" data-a="go">${d?'Continue with vault '+pad(u):'Start'}</button><small>cracked ${d} | ${total()} stars</small></div><div class="grid">`+
+ $('#mp').innerHTML=`<div class="hero"><h1>vault<em>_</em>256</h1><p class="pr">crack the code. every vault hides the clue to the next one</p><p><strong>How it plays:</strong> you type a code using the keypad. Each digit turns green (right digit, right spot), amber (right digit, wrong spot) or slate (not in the code)</p><button class="big" data-a="go">${d?'Continue with vault '+pad(u):'Start'}</button><small>cracked ${d} | ${total()} stars</small></div><div class="grid">`+
  ls.map(l=>`<button class="lv${!S.b[l]?' cur':''}" data-l="${l}">${pad(l)}<i>${S.b[l]?'★'.repeat(S.b[l]):'next'}</i></button>`).join('')+'</div>';
  app.className='map';scrollTo(0,0)}
 function start(l){L=l;F=cfg(l);C=code(l);cur=[];gs=[];ks={};done=false;md.hidden=true;
